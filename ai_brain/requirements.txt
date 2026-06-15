@@ -1,0 +1,32 @@
+fastapi
+uvicorn
+pydantic
+redis
+python-dotenv
+pymysql
+sqlalchemy
+coqui-tts
+elevenlabs
+groq
+requests
+faster-whisper
+edge-tts
+piper
+httpx
+numpy 
+torch 
+langchain
+langchain-community
+torchaudio
+
+#pip install -r requirements.txt
+#uvicorn main:app --reload
+#http://127.0.0.1:8000/docs
+
+#http://localhost:5000/api/ai/chat
+#http://localhost:5000/api/ai
+#http://localhost:5000/api/ai/chat
+#post - http://localhost:5000/api/ai/chat  postman
+#http://127.0.0.1:8000/docs   swager
+#http://localhost:5000/health
+#http://localhost:5000/api/ai/chat postman

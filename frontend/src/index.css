@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0f1117;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 0;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #1a1d27; }
+  ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-medium px-4 py-2 rounded-lg transition-all duration-150 text-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-gray-700 hover:bg-gray-600 text-gray-200 font-medium px-4 py-2 rounded-lg transition-all duration-150 text-sm flex items-center gap-2;
+  }
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded-lg transition-all duration-150 text-sm flex items-center gap-2;
+  }
+  .btn-success {
+    @apply bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2 rounded-lg transition-all duration-150 text-sm flex items-center gap-2;
+  }
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl;
+  }
+  .input {
+    @apply bg-gray-800 border border-gray-700 text-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 w-full placeholder-gray-500;
+  }
+  .select {
+    @apply bg-gray-800 border border-gray-700 text-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary-500 w-full;
+  }
+  .table-row-hover {
+    @apply hover:bg-gray-800/50 transition-colors duration-100;
+  }
+  .status-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer;
+  }
+}
+
+/* Status colors */
+.status-running { @apply text-emerald-400 bg-emerald-400/10; }
+.status-stopped { @apply text-gray-400 bg-gray-400/10; }
+.status-completed { @apply text-blue-400 bg-blue-400/10; }
+.status-paused { @apply text-yellow-400 bg-yellow-400/10; }
+.status-answered { @apply text-emerald-400 bg-emerald-400/10; }
+.status-no_answer { @apply text-gray-400 bg-gray-400/10; }
+.status-busy { @apply text-yellow-400 bg-yellow-400/10; }
+.status-failed { @apply text-red-400 bg-red-400/10; }
+.status-dialing { @apply text-blue-400 bg-blue-400/10; }
+.status-pending { @apply text-gray-400 bg-gray-400/10; }
+
+/* Animations */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-blink { animation: blink 1.2s ease-in-out infinite; }
+
+/* Table styles */
+.data-table { @apply w-full text-sm; }
+.data-table thead tr { @apply border-b border-gray-800; }
+.data-table thead th { @apply text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 py-3 text-left; }
+.data-table tbody tr { @apply border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors; }
+.data-table tbody td { @apply px-3 py-2.5 text-gray-300; }
+
+/* Call mode colors - matching screenshots */
+.row-answered { background-color: rgba(34, 197, 94, 0.06); }
+.row-missed { background-color: rgba(239, 68, 68, 0.06); }
+.row-outbound { background-color: rgba(59, 130, 246, 0.06); }
